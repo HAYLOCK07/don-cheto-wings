@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Acceso · Don Cheto Wings</title>
+
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+
+<body class="login-page">
+
+    <main class="login-contenedor">
+
+        <!-- LADO IZQUIERDO: INICIO DE SESIÓN -->
+        <section class="login-formulario">
+
+            <div class="login-card">
+
+                <div class="logo-login">
+    <img
+        src="/img/logo-doncheto.png"
+        alt="Logotipo Don Cheto"
+    >
+</div>
+
+                <h1>Don Cheto Wings</h1>
+
+                <p class="muted">
+                    Sistema de Punto de Venta
+                </p>
+
+                <form id="loginForm">
+
+                    <label>
+                        Usuario
+
+                        <input
+                            type="text"
+                            name="usuario"
+                            autocomplete="username"
+                            placeholder="Ingresa tu usuario"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Contraseña
+
+                        <input
+                            type="password"
+                            name="password"
+                            autocomplete="current-password"
+                            placeholder="Ingresa tu contraseña"
+                            required
+                        >
+                    </label>
+
+                    <button
+                        type="submit"
+                        class="btn primary"
+                    >
+                        Ingresar al sistema
+                    </button>
+
+                    <p
+                        id="error"
+                        class="error"
+                        role="alert"
+                    ></p>
+
+                </form>
+
+                <small class="muted">
+                    Acceso exclusivo para personal autorizado
+                </small>
+
+            </div>
+
+        </section>
+
+        <!-- LADO DERECHO: IMAGEN DON CHETO -->
+        <section class="login-imagen">
+
+            <img
+                src="/img/doncheto.png"
+                alt="Don Cheto Wings"
+            >
+
+        </section>
+
+    </main>
+
+    <!-- SCRIPT ORIGINAL DEL LOGIN -->
+    <script src="/js/login.js"></script>
+
+</body>
+</html>

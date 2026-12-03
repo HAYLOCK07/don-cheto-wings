@@ -1,0 +1,162 @@
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#1d2737;background:#f4f6fa;font-size:14px}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}h1,h2,h3,p{margin-top:0}h1{font-size:1.65rem;letter-spacing:-.03em}h2{font-size:1.15rem}.muted{color:#7b8798}.login-page{min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at top left,#e2eafc,#f5f7fc 50%,#e8edf6)}.login-card{background:#fff;width:min(420px,92vw);padding:38px;border-radius:20px;box-shadow:0 18px 60px #192a4d20;text-align:center}.brand-mark{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:#c22c3d;color:#fff;font-weight:900;letter-spacing:-.08em;margin:auto auto 18px}.login-card label{text-align:left}.login-card .btn{width:100%;margin-top:20px}.login-card small{display:block;margin-top:22px}.error{color:#bb2336;min-height:18px}.layout{display:flex;min-height:100vh}.sidebar{width:248px;background:#172236;color:#fff;display:flex;flex-direction:column;padding:26px 16px;position:sticky;top:0;height:100vh;flex-shrink:0}.brand{display:flex;gap:12px;align-items:center;margin-bottom:42px;padding:0 10px}.brand .brand-mark{margin:0;width:40px;height:40px}.brand small{display:block;color:#8f9cb0;font-size:.72rem;letter-spacing:.12em;margin-top:3px}.sidebar-label{color:#8492a8;font-size:.68rem;letter-spacing:.1em;padding:0 14px;margin-bottom:12px}.sidebar nav{display:grid;gap:6px}.nav-btn{border:0;border-radius:10px;background:transparent;color:#aebbd0;padding:12px 14px;text-align:left;width:100%}.nav-btn:hover,.nav-btn.active{background:#2b3950;color:#fff}.sidebar-bottom{margin-top:auto;border-top:1px solid #334056;padding:18px 10px 0;display:grid;gap:10px}.sidebar-bottom small{display:block;color:#91a0b7}.content{flex:1;min-width:0}.topbar{padding:25px 36px;background:#fff;border-bottom:1px solid #e6eaf0;display:flex;justify-content:space-between;align-items:center}.topbar h1{margin-bottom:3px}.topbar p{margin-bottom:0}.pill{background:#fce9ec;color:#aa2939;border-radius:99px;padding:8px 12px;font-size:.8rem;font-weight:700}.main{padding:30px 36px;max-width:1400px;margin:auto}footer{text-align:center;color:#99a2b0;padding:30px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:22px}.card,.section{background:#fff;border:1px solid #e8ecf2;border-radius:14px;box-shadow:0 4px 16px #1c2d4708}.card{padding:20px}.card .number{font-size:1.8rem;font-weight:800;margin:12px 0 0}.section{padding:22px;margin-bottom:20px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.section-head h2{margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end}label{display:block;font-weight:600;font-size:.83rem;margin-bottom:8px}input,select{display:block;width:100%;border:1px solid #dce2eb;border-radius:9px;background:#fff;padding:11px;margin-top:7px;color:#243247}input:focus,select:focus{outline:2px solid #a9c1f6;border-color:#718fe0}.btn{border:1px solid #dce2eb;border-radius:9px;background:#fff;color:#263449;padding:11px 15px;font-weight:700}.btn:hover{filter:brightness(.96)}.btn.primary{background:#bf2b3d;border-color:#bf2b3d;color:white}.btn.secondary{background:#273c5a;color:white}.btn.ghost{background:transparent;color:#fff;border-color:#42536d}.btn.small{padding:7px 10px;font-size:.78rem}.btn:disabled{opacity:.45;cursor:not-allowed}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left}th{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:#8a96a6;background:#f8f9fc}th,td{padding:13px 12px;border-bottom:1px solid #eef0f5}td{font-size:.9rem}.tag{display:inline-block;border-radius:6px;padding:5px 8px;background:#eef2f8;color:#40536c;font-size:.75rem;font-weight:700}.tag.green{background:#e3f6ea;color:#21784d}.tag.orange{background:#fff0d8;color:#9d6500}.tag.red{background:#fde7ea;color:#ad2c40}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.right{margin-left:auto}.empty{padding:26px;text-align:center;color:#9aa5b4}.toast{position:fixed;bottom:24px;right:24px;z-index:20;background:#26364e;color:#fff;padding:14px 20px;border-radius:10px;box-shadow:0 8px 25px #0003;display:none;max-width:340px}.toast.show{display:block}.hint{font-size:.82rem;color:#7c8898;margin-top:8px}.two-col{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,1fr);gap:18px}.total{font-size:2rem;font-weight:800}.danger{color:#b32739}@media(max-width:900px){.two-col{grid-template-columns:1fr}.sidebar{width:195px}.main{padding:18px}.topbar{padding:20px}}@media(max-width:620px){.layout{display:block}.sidebar{position:static;width:100%;height:auto;padding:14px}.brand{margin-bottom:12px}.sidebar nav{display:flex;overflow-x:auto}.nav-btn{white-space:nowrap}.sidebar-label{display:none}.sidebar-bottom{display:flex;justify-content:space-between;align-items:center;padding:8px 0 0}.topbar{padding:18px}.main{padding:12px}.section{padding:15px}}
+
+
+/* ====================================
+   DON CHETO WINGS
+   NUEVO DISEÑO DE INICIO DE SESIÓN
+==================================== */
+
+body.login-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.78),
+            rgba(0, 0, 0, 0.78)
+        ),
+        url("/img/doncheto.png") center/cover no-repeat;
+
+    font-family: Inter, Arial, sans-serif;
+}
+
+/* Contenedor de dos columnas */
+.login-contenedor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    width: 100%;
+    max-width: 1050px;
+    min-height: 550px;
+
+    border-radius: 22px;
+    overflow: hidden;
+
+    box-shadow: 0 20px 60px rgba(0,0,0,.45);
+}
+
+/* Lado izquierdo */
+.login-formulario {
+    background: #202020;
+    color: white;
+
+    padding: 45px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Adaptación del formulario original */
+.login-formulario .login-card {
+    width: 100%;
+    max-width: 420px;
+
+    margin: auto;
+    padding: 25px;
+
+    background: transparent;
+    color: white;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+.login-formulario h1 {
+    color: #ff941b;
+    font-size: 28px;
+}
+
+.login-formulario .muted {
+    color: #c5c5c5;
+}
+
+.login-formulario label {
+    color: white;
+    text-align: left;
+}
+
+.login-formulario input {
+    background: #fff;
+    color: #222;
+    border-radius: 9px;
+    padding: 13px;
+}
+
+.login-formulario .btn.primary {
+    background: #ff941b;
+    border-color: #ff941b;
+    color: #111;
+    font-weight: 800;
+    padding: 14px;
+}
+
+.login-formulario .btn.primary:hover {
+    background: #ffad40;
+}
+
+/* Lado derecho */
+.login-imagen {
+    background: #ff941b;
+    min-height: 550px;
+}
+
+.login-imagen img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 700px) {
+
+    body.login-page {
+        padding: 15px;
+    }
+
+    .login-contenedor {
+        grid-template-columns: 1fr;
+    }
+
+    .login-formulario {
+        padding: 20px;
+    }
+
+    .login-imagen {
+        min-height: 250px;
+        height: 250px;
+    }
+    
+/* LOGOTIPO ORIGINAL DON CHETO */
+
+.logo-login {
+    width: 125px;
+    height: 125px;
+    margin: 0 auto 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-login img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* Ajuste para celulares */
+@media (max-width: 700px) {
+    .logo-login {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+}

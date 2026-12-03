@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Panel SAD · Don Cheto Wings</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">DC</span>
+        <div>
+          <strong>Don Cheto</strong>
+          <small>WINGS · SAD & POS</small>
+        </div>
+      </div>
+      <div class="sidebar-label">MENÚ PRINCIPAL</div>
+      <nav id="nav"></nav>
+      <div class="sidebar-bottom">
+        <div id="identity"></div>
+        <button class="btn ghost" id="logout">Cerrar sesión</button>
+      </div>
+    </aside>
+    <div class="content">
+      <header class="topbar">
+        <div>
+          <h1 id="title">Panel de control</h1>
+          <p id="subtitle" class="muted">Sistema de Apoyo a Decisiones y Operaciones</p>
+        </div>
+        <span id="roleBadge" class="pill"></span>
+      </header>
+      <main id="view" class="main"></main>
+      <footer>Don Cheto Wings · Sistema de Apoyo a Decisiones (SAD)</footer>
+    </div>
+  </div>
+  <div id="payModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.65);z-index:9999;align-items:center;justify-content:center;padding:16px;">
+    <div style="background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:14px;max-width:380px;width:100%;padding:20px;box-shadow:0 20px 40px rgba(0,0,0,.45);">
+      <h3 style="margin:0 0 6px;font-size:1.1rem;">Cobrar Pedido <span id="payOrderNum"></span></h3>
+      <p id="payTotalLabel" style="margin:0 0 14px;color:#94a3b8;font-size:.92rem;"></p>
+
+      <label style="display:block;font-size:.85rem;margin-bottom:4px;color:#cbd5e1;">Método de pago</label>
+      <select id="payMethodSelect" style="width:100%;padding:10px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#f8fafc;font-size:.95rem;margin-bottom:12px;">
+        <option value="EFECTIVO" selected>Efectivo</option>
+        <option value="TARJETA">Tarjeta</option>
+        <option value="TRANSFERENCIA">Transferencia</option>
+      </select>
+
+      <div id="payCashBox">
+        <label style="display:block;font-size:.85rem;margin-bottom:4px;color:#cbd5e1;">Monto recibido (MXN)</label>
+        <input id="payReceivedInput" type="number" step="0.01" min="0" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#f8fafc;font-size:.95rem;margin-bottom:6px;">
+        <small id="payChangeLabel" style="display:block;color:#38bdf8;margin-bottom:12px;">Cambio: $0.00</small>
+      </div>
+
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px;">
+        <button type="button" id="payCancelBtn" class="btn ghost">Cancelar</button>
+        <button type="button" id="payConfirmBtn" class="btn primary">Confirmar cobro</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/js/app.js"></script>
+</body>
+</html>
