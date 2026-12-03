@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: localhost
--- Tiempo de generación: 26-11-2026 a las 04:52:37
+-- Tiempo de generación: 03-12-2026 a las 20:03:14
 -- Versión del servidor: 10.4.28-MariaDB
 -- Versión de PHP: 8.2.4
 
@@ -20,6 +20,8 @@ SET time_zone = "+00:00";
 --
 -- Base de datos: `don_cheto_wings`
 --
+CREATE DATABASE IF NOT EXISTS `don_cheto_wings` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `don_cheto_wings`;
 
 -- --------------------------------------------------------
 
@@ -34,6 +36,70 @@ CREATE TABLE `bitacora_auditoria` (
   `accion` varchar(255) NOT NULL,
   `creado_en` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `bitacora_auditoria`
+--
+
+INSERT INTO `bitacora_auditoria` (`id`, `usuario_id`, `modulo`, `accion`, `creado_en`) VALUES
+(1, 2, 'AUTH', 'Inicio de sesión (EMPLEADO)', '2026-12-01 03:08:10'),
+(2, 2, 'CAJA', 'Cobró pedido #11 por $140.00 (EFECTIVO)', '2026-12-01 03:08:20'),
+(3, 2, 'CAJA', 'Cobró pedido #10 por $130.00 (TRANSFERENCIA)', '2026-12-01 03:08:25'),
+(4, 1, 'AUTH', 'Inicio de sesión (ADMIN)', '2026-12-01 03:08:42'),
+(5, 2, 'AUTH', 'Inicio de sesión (EMPLEADO)', '2026-12-01 03:10:17'),
+(6, 2, 'POS', 'Creó pedido #13 por $30.00 (desc. $0.00)', '2026-12-01 03:10:21'),
+(7, 2, 'CAJA', 'Cobró pedido #13 por $30.00 (EFECTIVO)', '2026-12-01 03:10:24'),
+(8, 1, 'AUTH', 'Inicio de sesión (ADMIN)', '2026-12-01 03:10:31'),
+(9, 5, 'AUTH', 'Inicio de sesión (COCINERO)', '2026-12-01 03:10:42'),
+(10, 5, 'COCINA', 'Pedido #13 cambió a PREPARANDO', '2026-12-01 03:10:44'),
+(11, 5, 'COCINA', 'Pedido #12 cambió a PREPARANDO', '2026-12-01 03:10:45'),
+(12, 5, 'COCINA', 'Pedido #11 cambió a PREPARANDO', '2026-12-01 03:10:45'),
+(13, 5, 'COCINA', 'Pedido #11 cambió a LISTO', '2026-12-01 03:10:46'),
+(14, 5, 'COCINA', 'Pedido #11 cambió a ENTREGADO', '2026-12-01 03:10:46'),
+(15, 5, 'COCINA', 'Pedido #12 cambió a LISTO', '2026-12-01 03:10:47'),
+(16, 5, 'COCINA', 'Pedido #12 cambió a ENTREGADO', '2026-12-01 03:10:48'),
+(17, 5, 'COCINA', 'Pedido #13 cambió a LISTO', '2026-12-01 03:10:48'),
+(18, 5, 'COCINA', 'Pedido #13 cambió a ENTREGADO', '2026-12-01 03:10:49'),
+(19, 5, 'AUTH', 'Inicio de sesión (COCINERO)', '2026-12-01 03:10:55'),
+(20, 1, 'AUTH', 'Inicio de sesión (ADMIN)', '2026-12-01 03:11:00'),
+(21, 1, 'AUTH', 'Inicio de sesión (ADMIN)', '2026-12-01 03:21:13'),
+(22, 5, 'AUTH', 'Inicio de sesión (COCINERO)', '2026-12-01 03:21:25'),
+(23, 5, 'AUTH', 'Inicio de sesión (COCINERO)', '2026-12-01 03:21:32'),
+(24, 5, 'AUTH', 'Inicio de sesión (COCINERO)', '2026-12-01 03:21:36'),
+(25, 2, 'AUTH', 'Inicio de sesión (EMPLEADO)', '2026-12-01 03:21:41'),
+(26, 2, 'POS', 'Creó pedido #14 por $30.00 (desc. $0.00)', '2026-12-01 03:21:43'),
+(27, 2, 'CAJA', 'Cobró pedido #14 por $30.00 (EFECTIVO)', '2026-12-01 03:21:46'),
+(28, 1, 'AUTH', 'Inicio de sesión (ADMIN)', '2026-12-01 03:21:54'),
+(29, 1, 'INSUMOS', 'Abasteció +4.0 al insumo ID #5', '2026-12-01 03:22:47'),
+(30, 1, 'AUTH', 'Inicio de sesión (ADMIN)', '2026-12-01 03:24:14'),
+(31, 1, 'INSUMOS', 'Abasteció +1.0 al insumo ID #4', '2026-12-01 03:25:13'),
+(32, 5, 'AUTH', 'Inicio de sesión (COCINERO)', '2026-12-01 03:25:59'),
+(33, 5, 'COCINA', 'Pedido #14 cambió a PREPARANDO', '2026-12-01 03:26:01'),
+(34, 5, 'COCINA', 'Pedido #14 cambió a LISTO', '2026-12-01 03:26:02'),
+(35, 5, 'COCINA', 'Pedido #14 cambió a ENTREGADO', '2026-12-01 03:26:03'),
+(36, 1, 'AUTH', 'Inicio de sesión (ADMIN)', '2026-12-01 03:26:09'),
+(37, 1, 'USUARIOS', 'Creó empleado \'salas\' con rol CAJERO', '2026-12-01 04:22:27'),
+(38, 5, 'AUTH', 'Inicio de sesión (COCINERO)', '2026-12-01 04:23:00'),
+(39, 2, 'AUTH', 'Inicio de sesión (EMPLEADO)', '2026-12-01 04:23:09'),
+(40, 2, 'POS', 'Creó pedido #15 por $442.00 (desc. $78.00)', '2026-12-01 04:23:24'),
+(41, 2, 'CAJA', 'Cobró pedido #15 por $442.00 (TARJETA)', '2026-12-01 04:23:29'),
+(42, 6, 'AUTH', 'Inicio de sesión (CAJERO)', '2026-12-01 04:23:48'),
+(43, 1, 'AUTH', 'Inicio de sesión (ADMIN)', '2026-12-01 04:24:10'),
+(44, 5, 'AUTH', 'Inicio de sesión (COCINERO)', '2026-12-01 04:24:19'),
+(45, 5, 'COCINA', 'Pedido #15 cambió a PREPARANDO', '2026-12-01 04:24:21'),
+(46, 5, 'COCINA', 'Pedido #15 cambió a LISTO', '2026-12-01 04:24:21'),
+(47, 5, 'COCINA', 'Pedido #15 cambió a ENTREGADO', '2026-12-01 04:24:22'),
+(48, 5, 'AUTH', 'Inicio de sesión (COCINERO)', '2026-12-01 04:24:26'),
+(49, 1, 'AUTH', 'Inicio de sesión (ADMIN)', '2026-12-01 04:24:34'),
+(50, 2, 'AUTH', 'Inicio de sesión (EMPLEADO)', '2026-12-01 04:26:05'),
+(51, 2, 'POS', 'Creó pedido #16 por $65.00 (desc. $0.00)', '2026-12-01 04:26:14'),
+(52, 2, 'CAJA', 'Cobró pedido #16 por $65.00 (EFECTIVO)', '2026-12-01 04:26:17'),
+(53, 1, 'AUTH', 'Inicio de sesión (ADMIN)', '2026-12-01 04:26:26'),
+(54, 1, 'AUTH', 'Inicio de sesión (ADMIN)', '2026-12-01 04:41:28'),
+(55, 2, 'AUTH', 'Inicio de sesión (EMPLEADO)', '2026-12-01 15:59:06'),
+(56, 1, 'AUTH', 'Inicio de sesión (ADMIN)', '2026-12-01 15:59:30'),
+(57, 1, 'AUTH', 'Inicio de sesión (ADMIN)', '2026-12-01 23:09:07'),
+(58, 1, 'AUTH', 'Inicio de sesión (ADMIN)', '2026-12-01 23:16:06');
 
 -- --------------------------------------------------------
 
@@ -136,7 +202,42 @@ INSERT INTO `historial_sad` (`id`, `usuario_id`, `metodo`, `parametros_entrada`,
 (58, 1, 'MONTE_CARLO', '{\"iteraciones\": 10000, \"dias\": 30}', 'Monte Carlo (10000 iter, 30d): Ingreso esperado $114,216.16 (P10: $79,072.63 / P90: $151,550.01), Utilidad neta estimada $48,901.44.', '2026-11-26 03:48:22'),
 (59, 1, 'PEARSON', '{\"muestras\": 10}', 'Pearson (Datos reales + serie histórica base): Pedidos vs Ventas r=0.9993 (Correlación positiva muy fuerte (r = 0.999)); Descuentos vs Ventas r=0.9844.', '2026-11-26 03:48:41'),
 (60, 1, 'MATRIZ_RIESGOS', '{}', 'Matriz de Riesgos evaluada: 6 factores analizados; 0 críticos.', '2026-11-26 03:48:52'),
-(61, 1, 'CHATBOT_IA', '{\"pregunta\": \"¿Qué insumos debemos resurtir con mayor urgencia esta semana?\"}', 'Estimado Administrador,\n\nBasado en los datos actuales del Sistema de Apoyo a Decisiones (SAD) para **Don Cheto Wings**, la respuesta a su consulta es la siguiente:\n\n**Estatus de Inventario:**\nActualmente, **no existe urgencia de resurtido**. El reporte indica que **todos los insumos se encuentran en nivel óptimo**, con cero factores críticos detectados en la Matriz de Riesgos.\n\n**Recomendación Estratégica:**\nAunque los niveles son óptimos, para m', '2026-11-26 03:49:29');
+(61, 1, 'CHATBOT_IA', '{\"pregunta\": \"¿Qué insumos debemos resurtir con mayor urgencia esta semana?\"}', 'Estimado Administrador,\n\nBasado en los datos actuales del Sistema de Apoyo a Decisiones (SAD) para **Don Cheto Wings**, la respuesta a su consulta es la siguiente:\n\n**Estatus de Inventario:**\nActualmente, **no existe urgencia de resurtido**. El reporte indica que **todos los insumos se encuentran en nivel óptimo**, con cero factores críticos detectados en la Matriz de Riesgos.\n\n**Recomendación Estratégica:**\nAunque los niveles son óptimos, para m', '2026-11-26 03:49:29'),
+(62, 1, 'MONTE_CARLO', '{\"iteraciones\": 10000, \"dias\": 30}', 'Monte Carlo (10000 iter, 30d): Ingreso esperado $114,118.84 (P10: $78,420.54 / P90: $151,484.26), Utilidad neta estimada $48,859.77.', '2026-11-26 14:00:30'),
+(63, 1, 'PEARSON', '{\"muestras\": 10}', 'Pearson (Datos reales + serie histórica base): Pedidos vs Ventas r=0.9993 (Correlación positiva muy fuerte (r = 0.999)); Descuentos vs Ventas r=0.9844.', '2026-11-26 14:01:06'),
+(64, 1, 'MATRIZ_RIESGOS', '{}', 'Matriz de Riesgos evaluada: 6 factores analizados; 0 críticos.', '2026-11-26 14:01:44'),
+(65, 1, 'CHATBOT_IA', '{\"pregunta\": \"¿Qué insumos debemos resurtir con mayor urgencia esta semana?\"}', 'De acuerdo con los datos actuales del Sistema de Apoyo a Decisiones (SAD), esta es la situación de sus suministros:\n\n**Estado de Inventarios:**\n*   **Urgencia inmediata:** **Ninguna.** El reporte indica que todos los insumos se encuentran actualmente en **nivel óptimo**. No existen alertas de suministros por debajo del mínimo crítico.\n\n**Análisis de Proyección y Consumo:**\nAunque no hay una urgencia por desabasto, la estrategia de resurtido preve', '2026-11-26 14:02:53'),
+(66, 1, 'CHATBOT_IA', '{\"pregunta\": \"que productos recomiendas reponer primero?\"}', 'Basado en el análisis de datos del SAD para **Don Cheto Wings**, presento la recomendación estratégica de reposición:\n\n### **Estado Actual de Inventarios**\n*   **Estatus:** Óptimo. No existen insumos en niveles críticos o de alerta según el último reporte.\n*   **Riesgos:** 0 factores críticos detectados en la Matriz de Riesgos.\n\n### **Recomendación de Reposición Prioritaria (Basada en Desplazamiento)**\nAunque los niveles son óptimos, para mantene', '2026-11-26 14:03:50'),
+(67, 1, 'PEARSON', '{\"muestras\": 10}', 'Pearson (Datos reales + serie histórica base): Pedidos vs Ventas r=0.9993 (Correlación positiva muy fuerte (r = 0.999)); Descuentos vs Ventas r=0.9844.', '2026-11-27 01:03:31'),
+(68, 1, 'CHATBOT_IA', '{\"pregunta\": \"¿Qué decisiones recomiendas según los últimos análisis SAD ejecutados?\"}', 'Estimado Administrador,\n\nTras analizar los datos actuales y los resultados de los últimos modelos del Sistema de Apoyo a Decisiones (SAD) para **Don Cheto Wings**, presento las siguientes recomendaciones estratégicas:\n\n### 1. Optimización de Promociones (Basado en Análisis Pearson)\nEl análisis muestra una correlación positiva muy fuerte (**r = 0.9844**) entre los descuentos y las ventas. \n*   **Decisión:** Implementar campañas de descuentos contr', '2026-11-27 01:13:19'),
+(69, 1, 'MONTE_CARLO', '{\"iteraciones\": 10000, \"dias\": 30}', 'Monte Carlo (10000 iter, 30d | base 4d, ~3.0 ped/día): Ingreso esperado $26,642.97 (P10: $4,551.60 / P90: $47,934.54), Utilidad neta estimada $11,407.14.', '2026-12-01 03:09:21'),
+(70, 1, 'PEARSON', '{\"muestras\": 10}', 'Pearson (Datos reales + serie histórica base): Pedidos vs Ventas r=0.9993 (Correlación positiva muy fuerte (r = 0.999)); Descuentos vs Ventas r=0.9844.', '2026-12-01 03:09:24'),
+(71, 1, 'MATRIZ_RIESGOS', '{}', 'Matriz de Riesgos evaluada: 6 factores analizados; 0 críticos.', '2026-12-01 03:09:26'),
+(72, 1, 'MONTE_CARLO', '{\"iteraciones\": 10000, \"dias\": 30}', 'Monte Carlo (10000 iter, 30d | base 4d, ~3.5 ped/día): Ingreso esperado $30,091.72 (P10: $3,465.81 / P90: $56,672.92), Utilidad neta estimada $12,883.71.', '2026-12-01 03:24:40'),
+(73, 1, 'MONTE_CARLO', '{\"iteraciones\": 10000, \"dias\": 30}', 'Monte Carlo (10000 iter, 30d | base 4d, ~3.5 ped/día): Ingreso esperado $29,602.21 (P10: $3,437.65 / P90: $56,029.06), Utilidad neta estimada $12,674.13.', '2026-12-01 03:24:58'),
+(74, 1, 'CHATBOT_IA', '{\"pregunta\": \"¿Cuál es el estado actual de ventas e inventario crítico?\"}', '**Informe Ejecutivo de Estatus: Don Cheto Wings**\n\nDe acuerdo con los datos procesados por el Sistema de Apoyo a Decisiones (SAD), este es el estado actual del negocio:\n\n### 1. Estado de Ventas\n*   **Ingresos Totales:** $3,632.00 MXN.\n*   **Volumen de Operación:** 16 pedidos pagados.\n*   **Ticket Promedio:** $227.00 MXN.\n*   **Desempeño de Productos:**\n    *   **Líder en ventas:** Orden Boneless Buffalo (250g) con **20 unidades** vendidas.\n    * ', '2026-12-01 04:26:36'),
+(75, 1, 'MONTE_CARLO', '{\"iteraciones\": 10000, \"dias\": 30}', 'Monte Carlo (10000 iter, 30d | base 5d, ~3.2 ped/día): Ingreso esperado $26,450.46 (P10: $4,040.15 / P90: $48,039.57), Utilidad neta estimada $11,324.72.', '2026-12-01 04:27:01'),
+(76, 1, 'PEARSON', '{\"muestras\": 10}', 'Pearson (Datos reales + serie histórica base): Pedidos vs Ventas r=0.9993 (Correlación positiva muy fuerte (r = 0.999)); Descuentos vs Ventas r=0.9844.', '2026-12-01 04:27:06'),
+(77, 1, 'MATRIZ_RIESGOS', '{}', 'Matriz de Riesgos evaluada: 6 factores analizados; 0 críticos.', '2026-12-01 04:27:08'),
+(78, 1, 'MONTE_CARLO', '{\"iteraciones\": 10000, \"dias\": 30}', 'Monte Carlo (10000 iter, 30d): Ingreso esperado $26,487.46 (P10: $4,074.65 / P90: $47,919.60), Utilidad neta estimada $11,340.56. Recomendación: presupuestar gastos fijos sobre el piso seguro de $4,074.65 y surtir insumos para ~96 órdenes.', '2026-12-01 04:39:41'),
+(79, 1, 'PEARSON', '{\"muestras\": 10}', 'Pearson (Datos reales + serie histórica base): Pedidos vs Ventas r=0.9993; Descuentos vs Ventas r=0.9844. Las promociones y cupones sí están empujando las ventas totales (r = 0.98). Mantén activas las promos en días flojos (martes a jueves) para elevar el tráfico sin sacrificar margen los fines de semana.', '2026-12-01 04:40:21'),
+(80, 1, 'MATRIZ_RIESGOS', '{}', 'Matriz de Riesgos: 0 críticos, 4 altos. Revisa \'Cuello de botella en freidoras / tiempos de entrega\' antes del fin de semana para evitar que escale a nivel crítico.', '2026-12-01 04:40:28'),
+(81, 1, 'PEARSON', '{\"muestras\": 10}', 'Pearson (Datos reales + serie histórica base): Pedidos vs Ventas r=0.9993; Descuentos vs Ventas r=0.9844. Las promociones y cupones sí están empujando las ventas totales (r = 0.98). Mantén activas las promos en días flojos (martes a jueves) para elevar el tráfico sin sacrificar margen los fines de semana.', '2026-12-01 04:40:42'),
+(82, 1, 'PEARSON', '{\"muestras\": 10}', 'Pearson (Datos reales + serie histórica base): Pedidos vs Ventas r=0.9993; Descuentos vs Ventas r=0.9844. Las promociones y cupones sí están empujando las ventas totales (r = 0.98). Mantén activas las promos en días flojos (martes a jueves) para elevar el tráfico sin sacrificar margen los fines de semana.', '2026-12-01 04:40:44'),
+(83, 1, 'PEARSON', '{\"muestras\": 10}', 'Pearson (Datos reales + serie histórica base): Pedidos vs Ventas r=0.9993; Descuentos vs Ventas r=0.9844. Las promociones y cupones sí están empujando las ventas totales (r = 0.98). Mantén activas las promos en días flojos (martes a jueves) para elevar el tráfico sin sacrificar margen los fines de semana.', '2026-12-01 04:40:45'),
+(84, 1, 'PEARSON', '{\"muestras\": 10}', 'Pearson (Datos reales + serie histórica base): Pedidos vs Ventas r=0.9993; Descuentos vs Ventas r=0.9844. Las promociones y cupones sí están empujando las ventas totales (r = 0.98). Mantén activas las promos en días flojos (martes a jueves) para elevar el tráfico sin sacrificar margen los fines de semana.', '2026-12-01 04:40:46'),
+(85, 1, 'PEARSON', '{\"muestras\": 10}', 'Pearson (Datos reales + serie histórica base): Pedidos vs Ventas r=0.9993; Descuentos vs Ventas r=0.9844. Las promociones y cupones sí están empujando las ventas totales (r = 0.98). Mantén activas las promos en días flojos (martes a jueves) para elevar el tráfico sin sacrificar margen los fines de semana.', '2026-12-01 04:41:32'),
+(86, 1, 'MONTE_CARLO', '{\"iteraciones\": 10000, \"dias\": 30}', 'Monte Carlo (10000 iter, 30d): Ingreso esperado $26,500.28 (P10: $4,124.20 / P90: $48,126.07), Utilidad neta estimada $11,346.05. Recomendación: presupuestar gastos fijos sobre el piso seguro de $4,124.20 y surtir insumos para ~96 órdenes.', '2026-12-01 05:04:35'),
+(87, 1, 'PEARSON', '{\"muestras\": 10}', 'Pearson (Datos reales + serie histórica base): Pedidos vs Ventas r=0.9993; Descuentos vs Ventas r=0.9844. Los descuentos acompañan días de mayor venta (r = 0.984): úsalos de forma controlada en días tranquilos para mover volumen sin sacrificar el margen en horas pico.', '2026-12-01 05:04:39'),
+(88, 1, 'MATRIZ_RIESGOS', '{}', 'Matriz de Riesgos: 0 críticos, 4 altos. Atiende pronto: Cuello de botella en freidoras / tiempos de entrega. Tiempo promedio actual: 14.0 min. Pre-cocinar lotes en horas pico (viernes-domingo).', '2026-12-01 05:04:43'),
+(89, 1, 'MONTE_CARLO', '{\"iteraciones\": 10000, \"dias\": 30}', 'Monte Carlo (10000 iter, 30d): Ingreso esperado $26,357.10 (P10: $3,528.26 / P90: $47,708.54), Utilidad neta estimada $11,284.74. Recomendación: presupuestar gastos fijos sobre el piso seguro de $3,528.26 y surtir insumos para ~96 órdenes.', '2026-12-01 05:07:12'),
+(90, 1, 'PEARSON', '{\"muestras\": 10}', 'Pearson (Datos reales + serie histórica base): Pedidos vs Ventas r=0.9993; Descuentos vs Ventas r=0.9844. Los descuentos acompañan días de mayor venta (r = 0.984): úsalos de forma controlada en días tranquilos para mover volumen sin sacrificar el margen en horas pico.', '2026-12-01 05:07:18'),
+(91, 1, 'MATRIZ_RIESGOS', '{}', 'Matriz de Riesgos: 0 críticos, 4 altos. Atiende pronto: Cuello de botella en freidoras / tiempos de entrega. Tiempo promedio actual: 14.0 min. Pre-cocinar lotes en horas pico (viernes-domingo).', '2026-12-01 05:07:22'),
+(92, 1, 'CHATBOT_IA', '{\"pregunta\": \"¿Cuál es el estado actual de ventas e inventario crítico?\"}', '**Informe Ejecutivo: Estado de Ventas e Inventario - Don Cheto Wings**\n\nDe acuerdo con los datos más recientes del Sistema de Apoyo a Decisiones (SAD), el estado actual es el siguiente:\n\n### 1. Desempeño de Ventas\n*   **Ingresos Totales:** $3,632.00 MXN.\n*   **Volumen de Operación:** 16 pedidos pagados.\n*   **Ticket Promedio:** $227.00 MXN.\n*   **Producto Estrella:** **Orden Boneless Buffalo (250g)** con 20 unidades vendidas, seguido por Refresco', '2026-12-01 05:07:32'),
+(93, 1, 'MONTE_CARLO', '{\"iteraciones\": 10000, \"dias\": 30}', 'Monte Carlo (10000 iter, 30d): Ingreso esperado $26,555.06 (P10: $4,558.52 / P90: $47,420.66), Utilidad neta estimada $11,369.50. Recomendación: presupuestar gastos fijos sobre el piso seguro de $4,558.52 y surtir insumos para ~96 órdenes.', '2026-12-01 05:10:36'),
+(94, 1, 'MATRIZ_RIESGOS', '{}', 'Matriz de Riesgos: 0 críticos, 4 altos. Atiende pronto: Cuello de botella en freidoras / tiempos de entrega. Tiempo promedio actual: 14.0 min. Pre-cocinar lotes en horas pico (viernes-domingo).', '2026-12-01 15:58:11'),
+(95, 1, 'PEARSON', '{\"muestras\": 10}', 'Pearson (Datos reales + serie histórica base): Pedidos vs Ventas r=0.9993; Descuentos vs Ventas r=0.9844. Los descuentos acompañan días de mayor venta (r = 0.984): úsalos de forma controlada en días tranquilos para mover volumen sin sacrificar el margen en horas pico.', '2026-12-01 15:58:43'),
+(96, 1, 'MONTE_CARLO', '{\"iteraciones\": 10000, \"dias\": 30}', 'Monte Carlo (10000 iter, 30d): Ingreso esperado $26,368.30 (P10: $4,188.19 / P90: $47,651.60), Utilidad neta estimada $11,289.54. Recomendación: presupuestar gastos fijos sobre el piso seguro de $4,188.19 y surtir insumos para ~96 órdenes.', '2026-12-01 22:54:09');
 
 -- --------------------------------------------------------
 
@@ -161,10 +262,10 @@ CREATE TABLE `insumos` (
 
 INSERT INTO `insumos` (`id`, `nombre`, `unidad_medida`, `existencia_actual`, `stock_minimo`, `costo_unitario`, `activo`, `proveedor`) VALUES
 (1, 'Alitas de Pollo Crudas', 'KG', 25.00, 8.00, 78.00, 1, 'Proveedor General'),
-(2, 'Pechuga de Pollo (Boneless)', 'KG', 18.00, 6.00, 95.00, 1, 'Proveedor General'),
+(2, 'Pechuga de Pollo (Boneless)', 'KG', 17.00, 6.00, 95.00, 1, 'Proveedor General'),
 (3, 'Salsa BBQ', 'LITROS', 6.50, 2.00, 65.00, 1, 'Proveedor General'),
-(4, 'Salsa Mango Habanero', 'LITROS', 4.00, 2.00, 85.00, 1, 'Proveedor General'),
-(5, 'Aceite para Freír', 'LITROS', 17.00, 5.00, 42.00, 1, 'Proveedor General');
+(4, 'Salsa Mango Habanero', 'LITROS', 5.00, 2.00, 85.00, 1, 'Proveedor General'),
+(5, 'Aceite para Freír', 'LITROS', 21.80, 5.00, 42.00, 1, 'Proveedor General');
 
 -- --------------------------------------------------------
 
@@ -181,6 +282,16 @@ CREATE TABLE `movimientos_inventario` (
   `observacion` varchar(255) DEFAULT NULL,
   `creado_en` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `movimientos_inventario`
+--
+
+INSERT INTO `movimientos_inventario` (`id`, `insumo_id`, `usuario_id`, `tipo`, `cantidad`, `observacion`, `creado_en`) VALUES
+(1, 5, 1, 'ENTRADA_COMPRA', 4.00, 'Abastecimiento de proveedor', '2026-12-01 03:22:47'),
+(2, 4, 1, 'ENTRADA_COMPRA', 1.00, 'Abastecimiento de proveedor', '2026-12-01 03:25:13'),
+(3, 2, 2, 'SALIDA_VENTA', 1.00, 'Pedido #15 (4x Orden Boneless Buffalo (250g))', '2026-12-01 04:23:24'),
+(4, 5, 2, 'SALIDA_VENTA', 0.20, 'Pedido #15 (4x Orden Boneless Buffalo (250g))', '2026-12-01 04:23:24');
 
 -- --------------------------------------------------------
 
@@ -221,9 +332,13 @@ INSERT INTO `pedidos` (`id`, `cliente_id`, `tipo_pedido`, `cajero_id`, `estado`,
 (7, NULL, 'MOSTRADOR', 2, 'ENTREGADO', 1, 'EFECTIVO', 650.00, 0.00, 700.00, 50.00, '2026-11-25 17:02:05', '2026-11-25 11:02:38', '2026-11-25 11:02:09', '2026-11-25 11:02:10', NULL),
 (8, 1, 'MOSTRADOR', 2, 'ENTREGADO', 1, 'EFECTIVO', 520.00, 0.00, 520.00, 0.00, '2026-11-25 23:46:40', '2026-11-25 17:46:45', '2026-11-25 17:46:52', '2026-11-25 17:46:53', NULL),
 (9, NULL, 'MOSTRADOR', 2, 'ENTREGADO', 1, 'TRANSFERENCIA', 405.00, 0.00, 405.00, 0.00, '2026-11-25 23:52:03', '2026-11-25 17:52:31', '2026-11-25 17:52:16', '2026-11-25 17:52:19', NULL),
-(10, 1, 'MOSTRADOR', 2, 'ENTREGADO', 0, NULL, 130.00, 0.00, NULL, NULL, '2026-11-26 00:50:57', NULL, '2026-11-25 18:52:03', '2026-11-25 18:52:04', NULL),
-(11, 1, 'MOSTRADOR', 2, 'PENDIENTE', 0, NULL, 140.00, 0.00, NULL, NULL, '2026-11-26 03:44:08', NULL, NULL, NULL, NULL),
-(12, NULL, 'MOSTRADOR', 2, 'PENDIENTE', 0, NULL, 520.00, 0.00, NULL, NULL, '2026-11-26 03:45:12', NULL, NULL, NULL, NULL);
+(10, 1, 'MOSTRADOR', 2, 'ENTREGADO', 1, 'TRANSFERENCIA', 130.00, 0.00, 130.00, 0.00, '2026-11-26 00:50:57', '2026-11-30 21:08:25', '2026-11-25 18:52:03', '2026-11-25 18:52:04', NULL),
+(11, 1, 'MOSTRADOR', 2, 'ENTREGADO', 1, 'EFECTIVO', 140.00, 0.00, 140.00, 0.00, '2026-11-26 03:44:08', '2026-11-30 21:08:20', '2026-11-30 21:10:45', '2026-11-30 21:10:46', NULL),
+(12, NULL, 'MOSTRADOR', 2, 'ENTREGADO', 1, 'EFECTIVO', 520.00, 0.00, 600.00, 80.00, '2026-11-26 03:45:12', '2026-11-26 19:09:07', '2026-11-30 21:10:45', '2026-11-30 21:10:47', NULL),
+(13, NULL, 'MOSTRADOR', 2, 'ENTREGADO', 1, 'EFECTIVO', 30.00, 0.00, 30.00, 0.00, '2026-12-01 03:10:20', '2026-11-30 21:10:24', '2026-11-30 21:10:44', '2026-11-30 21:10:48', NULL),
+(14, NULL, 'MOSTRADOR', 2, 'ENTREGADO', 1, 'EFECTIVO', 30.00, 0.00, 30.00, 0.00, '2026-12-01 03:21:43', '2026-11-30 21:21:46', '2026-12-01 03:26:01', '2026-12-01 03:26:02', NULL),
+(15, 1, 'MOSTRADOR', 2, 'ENTREGADO', 1, 'TARJETA', 442.00, 78.00, 442.00, 0.00, '2026-12-01 04:23:24', '2026-12-01 04:23:29', '2026-12-01 04:24:21', '2026-12-01 04:24:21', NULL),
+(16, NULL, 'MOSTRADOR', 2, 'PENDIENTE', 1, 'EFECTIVO', 65.00, 0.00, 65.00, 0.00, '2026-12-01 04:26:14', '2026-12-01 04:26:17', NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -257,7 +372,11 @@ INSERT INTO `pedido_detalles` (`id`, `pedido_id`, `producto_id`, `cantidad`, `pr
 (10, 9, 1, 3, 135.00, 405.00),
 (11, 10, 3, 1, 130.00, 130.00),
 (12, 11, 2, 1, 140.00, 140.00),
-(13, 12, 3, 4, 130.00, 520.00);
+(13, 12, 3, 4, 130.00, 520.00),
+(14, 13, 5, 1, 30.00, 30.00),
+(15, 14, 5, 1, 30.00, 30.00),
+(16, 15, 3, 4, 130.00, 520.00),
+(17, 16, 4, 1, 65.00, 65.00);
 
 -- --------------------------------------------------------
 
@@ -282,9 +401,9 @@ CREATE TABLE `productos` (
 INSERT INTO `productos` (`id`, `nombre`, `categoria`, `precio`, `costo_estimado`, `stock`, `activo`) VALUES
 (1, 'Orden 10 Alitas BBQ', 'Alitas', 135.00, 58.00, 47, 1),
 (2, 'Orden 10 Alitas Mango Habanero', 'Alitas', 140.00, 62.00, 44, 1),
-(3, 'Orden Boneless Buffalo (250g)', 'Boneless', 130.00, 55.00, 24, 1),
-(4, 'Papas Gajo Sazonadas', 'Complementos', 65.00, 22.00, 56, 1),
-(5, 'Refresco 600ml', 'Bebidas', 30.00, 14.00, 94, 1);
+(3, 'Orden Boneless Buffalo (250g)', 'Boneless', 130.00, 55.00, 20, 1),
+(4, 'Papas Gajo Sazonadas', 'Complementos', 65.00, 22.00, 55, 1),
+(5, 'Refresco 600ml', 'Bebidas', 30.00, 14.00, 92, 1);
 
 -- --------------------------------------------------------
 
@@ -302,6 +421,14 @@ CREATE TABLE `promociones` (
   `fecha_fin` date DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Volcado de datos para la tabla `promociones`
+--
+
+INSERT INTO `promociones` (`id`, `nombre`, `codigo`, `porcentaje_descuento`, `activa`, `fecha_inicio`, `fecha_fin`) VALUES
+(1, 'Jueves de Alitas 10%', 'CHETO10', 10.00, 1, NULL, NULL),
+(2, 'Cliente Frecuente 15%', 'VIP15', 15.00, 1, NULL, NULL);
+
 -- --------------------------------------------------------
 
 --
@@ -314,6 +441,20 @@ CREATE TABLE `recetas` (
   `insumo_id` int(11) NOT NULL,
   `cantidad_requerida` decimal(10,3) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `recetas`
+--
+
+INSERT INTO `recetas` (`id`, `producto_id`, `insumo_id`, `cantidad_requerida`) VALUES
+(1, 1, 1, 0.450),
+(2, 1, 3, 0.080),
+(3, 1, 5, 0.050),
+(4, 2, 1, 0.450),
+(5, 2, 4, 0.080),
+(6, 2, 5, 0.050),
+(7, 3, 2, 0.250),
+(8, 3, 5, 0.050);
 
 -- --------------------------------------------------------
 
@@ -338,7 +479,8 @@ CREATE TABLE `usuarios` (
 INSERT INTO `usuarios` (`id`, `nombre`, `usuario`, `password_hash`, `rol`, `activo`, `creado_en`) VALUES
 (1, 'Administrador Don Cheto', 'admin', '$2b$12$GETSmPjVazDClgHH78XNmu0a9DjfQU5eyF1AIyyD0/cod1oIm7eMi', 'ADMIN', 1, '2026-11-24 17:23:22'),
 (2, 'Empleado Caja y Cocina', 'empleado', '$2b$12$PSuJ/UKmyh30keoRXyhoiO/ERm6Z5l2JiXeRZuPMPvyBja9939EKu', 'EMPLEADO', 1, '2026-11-24 17:23:22'),
-(5, 'dulce', 'dulce', '$2b$12$PDDYcE3FC6QgFkKegk5bk.F3/oL.ppuFd9d.Ke04ALxnDZX.n69iy', 'COCINERO', 1, '2026-11-26 00:51:55');
+(5, 'dulce', 'dulce', '$2b$12$PDDYcE3FC6QgFkKegk5bk.F3/oL.ppuFd9d.Ke04ALxnDZX.n69iy', 'COCINERO', 1, '2026-11-26 00:51:55'),
+(6, 'marco salas', 'salas', '$2b$12$P7rcHZhPlrXpGAr8fvVhoux/.PrkauYajOThd9NgsT62QfEvmdql6', 'CAJERO', 1, '2026-12-01 04:22:27');
 
 --
 -- Índices para tablas volcadas
@@ -430,7 +572,7 @@ ALTER TABLE `usuarios`
 -- AUTO_INCREMENT de la tabla `bitacora_auditoria`
 --
 ALTER TABLE `bitacora_auditoria`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=59;
 
 --
 -- AUTO_INCREMENT de la tabla `clientes`
@@ -442,7 +584,7 @@ ALTER TABLE `clientes`
 -- AUTO_INCREMENT de la tabla `historial_sad`
 --
 ALTER TABLE `historial_sad`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=62;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=97;
 
 --
 -- AUTO_INCREMENT de la tabla `insumos`
@@ -454,13 +596,13 @@ ALTER TABLE `insumos`
 -- AUTO_INCREMENT de la tabla `movimientos_inventario`
 --
 ALTER TABLE `movimientos_inventario`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de la tabla `pedidos`
 --
 ALTER TABLE `pedidos`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- AUTO_INCREMENT de la tabla `pedido_detalles`
@@ -478,19 +620,19 @@ ALTER TABLE `productos`
 -- AUTO_INCREMENT de la tabla `promociones`
 --
 ALTER TABLE `promociones`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT de la tabla `recetas`
 --
 ALTER TABLE `recetas`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- Restricciones para tablas volcadas
