@@ -143,7 +143,7 @@ async function render() {
     setNav();
     let html = '';
     if (page === 'inicio') html = await home();
-    if (page === 'dashboard') { html = await dashboardPage(); $('view').innerHTML = html; initDashboardCharts(); return; }
+    if (page === 'dashboard') { await recargarDashboard(); return; }
     if (page === 'metodos_sad') { html = sadMethodsPage(); $('view').innerHTML = html; return; }
     if (page === 'chatbot') { html = chatbotPage(); $('view').innerHTML = html; scrollChatBottom(); return; }
     if (page === 'productos') html = productsPage();
@@ -325,7 +325,23 @@ async function dashboardPage() {
         ${section('6. Nivel actual de insumos vs stock mínimo', '<canvas id="chartInsumos" height="200"></canvas>')}
     </div>`;
 }
-
+let dashReq = 0;
+async function recargarDashboard() {
+    const miReq = ++dashReq;
+    destroyCharts();
+    $('view').innerHTML = '<p class="muted" style="padding:24px">Cargando dashboard…</p>';
+    try {
+        const html = await dashboardPage();
+        if (miReq !== dashReq || page !== 'dashboard') return;
+        destroyCharts();
+        $('view').innerHTML = html;
+        initDashboardCharts();
+    } catch (err) {
+        if (miReq !== dashReq) return;
+        $('view').innerHTML = '<p class="danger" style="padding:24px">No se pudo cargar el dashboard: ' + esc(err.message) + '</p>';
+        toast(err.message);
+    }
+}
 function initDashboardCharts() {
     if (!dashCache || typeof Chart === 'undefined') return;
 
@@ -349,9 +365,7 @@ function initDashboardCharts() {
                 const clickedCat = cats[idx].categoria;
                 if (clickedCat === 'Sin datos') return;
                 selectedCategory = (selectedCategory === clickedCat) ? null : clickedCat;
-                const html = await dashboardPage();
-                $('view').innerHTML = html;
-                initDashboardCharts();
+setTimeout(recargarDashboard, 0);
             }
         }
     }));
@@ -735,11 +749,9 @@ $('view').addEventListener('click', async e => {
     if (!b) return;
     try {
         if (b.id === 'clearDashFilter') {
-            selectedCategory = null;
-            const html = await dashboardPage();
-            $('view').innerHTML = html;
-            initDashboardCharts();
-            return;
+       selectedCategory = null;
+await recargarDashboard();
+return;
         }
         if (b.id === 'btnPearson') {
             const res = await api('/sad/pearson');
