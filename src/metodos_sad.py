@@ -47,7 +47,7 @@ def ejecutar_montecarlo(usuario_id, iteraciones=10000, dias_proyeccion=30, varia
             std_ticket = ticket_base * 0.15
 
         cursor.execute("""
-            SELECT COALESCE(AVG(precio - costo_estimado) / NULLIF(precio, 0), 0.55) AS margen
+       SELECT COALESCE(AVG((precio - costo_estimado) / precio), 0.55) AS margen
             FROM productos WHERE activo = 1 AND precio > 0
         """)
         margen = float(cursor.fetchone()["margen"] or 0.55)
