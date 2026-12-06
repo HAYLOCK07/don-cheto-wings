@@ -1,10 +1,13 @@
 import os
 import secrets
+from datetime import date, datetime, timedelta, timezone
 from functools import wraps
-from flask import Flask, request, jsonify, session, send_from_directory
+from flask import Flask, request, jsonify, session, send_from_directory, Response
 import bcrypt
+import mysql.connector
 from dotenv import load_dotenv
 from src.db import get_connection
+from src.reportes import datos_ventas, pdf_ventas, datos_inventario, pdf_inventario
 from src.metodos_sad import ejecutar_montecarlo, calcular_pearson, evaluar_matriz_riesgos
 from src.chatbot_ia import consultar_asistente_ia
 
@@ -501,6 +504,172 @@ def toggle_usuario(uid):
     cursor.close()
     conn.close()
     return jsonify({"ok": affected > 0})
+
+
+# --- Eliminar registros ---
+# Regla general: se borra el registro solo si no deja historial huérfano. Si ya tiene ventas o
+# movimientos asociados se responde 409 con el motivo (para eso existe "Desactivar").
+def _contar(cursor, sql, params):
+    cursor.execute(sql, params)
+    return cursor.fetchone()[0]
+
+
+def _eliminar(operacion):
+    """Ejecuta operacion(cursor) en una transacción y traduce el resultado a respuesta JSON."""
+    conn = get_connection()
+    cursor = conn.cursor()
+    try:
+        respuesta = operacion(cursor)
+        if respuesta is None:
+            conn.commit()
+            return jsonify({"ok": True})
+        conn.rollback()
+        return respuesta
+    except mysql.connector.Error:
+        conn.rollback()
+        return jsonify({"error": "No se pudo eliminar: el registro todavía está en uso."}), 409
+    finally:
+        cursor.close()
+        conn.close()
+
+
+@app.route("/api/productos/<int:pid>", methods=["DELETE"])
+@auth("ADMIN")
+def delete_producto(pid):
+    def operacion(cursor):
+        cursor.execute("SELECT nombre FROM productos WHERE id=%s", (pid,))
+        fila = cursor.fetchone()
+        if not fila:
+            return jsonify({"error": "El producto no existe"}), 404
+        ventas = _contar(cursor, "SELECT COUNT(*) FROM pedido_detalles WHERE producto_id=%s", (pid,))
+        if ventas:
+            return jsonify({"error": f"No se puede eliminar '{fila[0]}': ya tiene ventas registradas. "
+                                     "Edítalo y márcalo como inactivo para ocultarlo del menú."}), 409
+        cursor.execute("DELETE FROM recetas WHERE producto_id=%s", (pid,))
+        cursor.execute("DELETE FROM productos WHERE id=%s", (pid,))
+        registrar_bitacora(cursor, session["user"]["id"], "PRODUCTOS", f"Eliminó producto '{fila[0]}' (#{pid})")
+    return _eliminar(operacion)
+
+
+@app.route("/api/insumos/<int:iid>", methods=["DELETE"])
+@auth("ADMIN")
+def delete_insumo(iid):
+    # Baja lógica: el kardex conserva su historial y la lista de insumos solo muestra los activos.
+    def operacion(cursor):
+        cursor.execute("SELECT nombre FROM insumos WHERE id=%s AND activo=1", (iid,))
+        fila = cursor.fetchone()
+        if not fila:
+            return jsonify({"error": "El insumo no existe"}), 404
+        cursor.execute("DELETE FROM recetas WHERE insumo_id=%s", (iid,))
+        cursor.execute("UPDATE insumos SET activo=0 WHERE id=%s", (iid,))
+        registrar_bitacora(cursor, session["user"]["id"], "INSUMOS", f"Eliminó insumo '{fila[0]}' (#{iid})")
+    return _eliminar(operacion)
+
+
+@app.route("/api/recetas/<int:rid>", methods=["DELETE"])
+@auth("ADMIN")
+def delete_receta(rid):
+    def operacion(cursor):
+        cursor.execute("DELETE FROM recetas WHERE id=%s", (rid,))
+        if cursor.rowcount == 0:
+            return jsonify({"error": "La receta no existe"}), 404
+        registrar_bitacora(cursor, session["user"]["id"], "RECETAS", f"Quitó insumo de receta (#{rid})")
+    return _eliminar(operacion)
+
+
+@app.route("/api/clientes/<int:cid>", methods=["DELETE"])
+@auth("ADMIN")
+def delete_cliente(cid):
+    def operacion(cursor):
+        cursor.execute("SELECT nombre FROM clientes WHERE id=%s", (cid,))
+        fila = cursor.fetchone()
+        if not fila:
+            return jsonify({"error": "El cliente no existe"}), 404
+        # Los pedidos del cliente se conservan, solo quedan sin cliente asignado
+        cursor.execute("UPDATE pedidos SET cliente_id=NULL WHERE cliente_id=%s", (cid,))
+        cursor.execute("DELETE FROM clientes WHERE id=%s", (cid,))
+        registrar_bitacora(cursor, session["user"]["id"], "CLIENTES", f"Eliminó cliente '{fila[0]}' (#{cid})")
+    return _eliminar(operacion)
+
+
+@app.route("/api/usuarios/<int:uid>", methods=["DELETE"])
+@auth("ADMIN")
+def delete_usuario(uid):
+    if uid == session["user"]["id"]:
+        return jsonify({"error": "No puedes eliminar tu propio usuario"}), 400
+
+    def operacion(cursor):
+        cursor.execute("SELECT usuario FROM usuarios WHERE id=%s", (uid,))
+        fila = cursor.fetchone()
+        if not fila:
+            return jsonify({"error": "El usuario no existe"}), 404
+        pedidos = _contar(cursor, "SELECT COUNT(*) FROM pedidos WHERE cajero_id=%s", (uid,))
+        movimientos = _contar(cursor, "SELECT COUNT(*) FROM movimientos_inventario WHERE usuario_id=%s", (uid,))
+        if pedidos or movimientos:
+            return jsonify({"error": f"No se puede eliminar a '{fila[0]}': tiene {pedidos} pedido(s) y {movimientos} "
+                                     "movimiento(s) de inventario registrados. Desactívalo para que ya no pueda entrar."}), 409
+        # Sin ventas ni movimientos: solo se borra su rastro de accesos y consultas al asistente
+        cursor.execute("DELETE FROM historial_sad WHERE usuario_id=%s", (uid,))
+        cursor.execute("DELETE FROM bitacora_auditoria WHERE usuario_id=%s", (uid,))
+        cursor.execute("DELETE FROM usuarios WHERE id=%s", (uid,))
+        registrar_bitacora(cursor, session["user"]["id"], "USUARIOS", f"Eliminó usuario '{fila[0]}' (#{uid})")
+    return _eliminar(operacion)
+
+
+# --- Reportes PDF (RF-12) ---
+def _rango_fechas():
+    hoy = (datetime.now(timezone.utc) + timedelta(hours=-6)).date()  # hora de México
+    try:
+        hasta = date.fromisoformat(request.args.get("hasta") or hoy.isoformat())
+        desde = date.fromisoformat(request.args.get("desde") or (hasta - timedelta(days=29)).isoformat())
+    except ValueError:
+        return None, None, "Fechas inválidas (usa el formato AAAA-MM-DD)"
+    if desde > hasta:
+        return None, None, "La fecha inicial no puede ser posterior a la final"
+    if (hasta - desde).days > 366:
+        return None, None, "El periodo máximo del reporte es de 1 año"
+    return desde, hasta, None
+
+
+def _responder_pdf(contenido, nombre):
+    return Response(contenido, mimetype="application/pdf",
+                    headers={"Content-Disposition": f'attachment; filename="{nombre}"', "Cache-Control": "no-store"})
+
+
+@app.route("/api/reportes/ventas.pdf", methods=["GET"])
+@auth("ADMIN")
+def reporte_ventas_pdf():
+    desde, hasta, error = _rango_fechas()
+    if error:
+        return jsonify({"error": error}), 400
+    conn = get_connection()
+    cursor = conn.cursor()
+    try:
+        datos = datos_ventas(conn, desde, hasta)
+        registrar_bitacora(cursor, session["user"]["id"], "REPORTES", f"Generó reporte de ventas PDF ({desde} a {hasta})")
+        conn.commit()
+    finally:
+        cursor.close()
+        conn.close()
+    pdf = pdf_ventas(datos, desde, hasta, session["user"]["nombre"])
+    return _responder_pdf(pdf, f"reporte_ventas_{desde}_a_{hasta}.pdf")
+
+
+@app.route("/api/reportes/inventario.pdf", methods=["GET"])
+@auth("ADMIN")
+def reporte_inventario_pdf():
+    conn = get_connection()
+    cursor = conn.cursor()
+    try:
+        datos = datos_inventario(conn)
+        registrar_bitacora(cursor, session["user"]["id"], "REPORTES", "Generó reporte de inventario PDF")
+        conn.commit()
+    finally:
+        cursor.close()
+        conn.close()
+    hoy = (datetime.now(timezone.utc) + timedelta(hours=-6)).date()
+    pdf = pdf_inventario(datos, session["user"]["nombre"])
+    return _responder_pdf(pdf, f"reporte_inventario_{hoy}.pdf")
 
 
 # --- POS, Descuento de Recetas, Promociones y Cocina ---
