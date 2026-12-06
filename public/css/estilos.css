@@ -160,3 +160,7 @@ body.login-page {
 }
 
 }
+
+.btn.danger{color:#b32739;border-color:#f0c3ca;background:#fff}
+.btn.danger:hover{background:#fde7ea}
+.btn.danger:disabled{background:#fff}

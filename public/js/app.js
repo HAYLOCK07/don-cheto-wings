@@ -63,6 +63,7 @@ const menus = {
         ['clientes', 'Clientes'],
         ['ventas', 'Ventas'],
         ['caja', 'Caja'],
+        ['reportes', 'Reportes PDF'],
         ['auditoria', 'Kardex y Auditoría']
     ],
     EMPLEADO: [
@@ -126,6 +127,7 @@ const subtitles = {
     clientes: 'Directorio de clientes y registro de contacto',
     ventas: 'Historial de pedidos, estados de cocina, cobros e impresión de tickets',
     caja: 'Corte y resumen de ingresos del día por método de pago',
+    reportes: 'Reportes administrativos exportables en PDF: ventas e inventario',
     cocina: 'Seguimiento de comandas activas y tiempos de preparación'
 };
 
@@ -154,6 +156,7 @@ async function render() {
     if (page === 'nueva') html = newOrderPage();
     if (page === 'ventas') html = ordersPage();
     if (page === 'caja') html = await cashPage();
+    if (page === 'reportes') html = reportsPage();
     if (page === 'cocina') html = kitchenPage();
     $('view').innerHTML = html;
 }
@@ -195,7 +198,7 @@ function renderInsumosPage() {
             <h3 style="margin-top:0;">Inventario y abastecimiento</h3>
             <div style="overflow-x:auto;">
                 <table class="table" style="width:100%;border-collapse:collapse;">
-                    <thead><tr><th>Insumo</th><th>Proveedor</th><th>Existencia</th><th>Stock mínimo</th><th>Costo unit.</th><th>Estado</th><th>Entrada de proveedor</th></tr></thead>
+                    <thead><tr><th>Insumo</th><th>Proveedor</th><th>Existencia</th><th>Stock mínimo</th><th>Costo unit.</th><th>Estado</th><th>Entrada de proveedor</th><th>Acción</th></tr></thead>
                     <tbody>
                         ${insumos.map(i => {
                             const bajo = Number(i.existencia_actual) <= Number(i.stock_minimo);
@@ -207,6 +210,7 @@ function renderInsumosPage() {
                                 <td>${money(i.costo_unitario)}</td>
                                 <td><span class="pill" style="background:${bajo ? 'rgba(239,68,68,.18)' : 'rgba(16,185,129,.18)'};color:${bajo ? '#f87171' : '#34d399'};">${bajo ? 'REABASTECER' : 'ÓPTIMO'}</span></td>
                                 <td><div style="display:flex;gap:6px;align-items:center;"><input id="qty_insumo_${i.id}" type="number" step="0.5" min="0.5" placeholder="+ Cant." style="width:85px;padding:6px 8px;"><button type="button" class="btn primary" data-supply="${i.id}">+ Surtir</button></div></td>
+                                <td><button type="button" class="btn small danger" data-del-insumo="${i.id}">Eliminar</button></td>
                             </tr>`;
                         }).join('')}
                     </tbody>
@@ -222,7 +226,7 @@ function renderInsumosPage() {
                 <label>Cantidad por unidad vendida<input name="cantidad_requerida" type="number" step="0.001" min="0.001" placeholder="Ej. 0.450" required></label>
                 <button type="submit" class="btn primary">Vincular a receta</button>
             </form>
-            ${table(['Platillo', 'Insumo descontado', 'Consumo por orden'], recetas.map(r => `<tr><td>${esc(r.producto)}</td><td>${esc(r.insumo)}</td><td>${Number(r.cantidad_requerida).toFixed(3)} ${esc(r.unidad_medida)}</td></tr>`))}
+            ${table(['Platillo', 'Insumo descontado', 'Consumo por orden', 'Acción'], recetas.map(r => `<tr><td>${esc(r.producto)}</td><td>${esc(r.insumo)}</td><td>${Number(r.cantidad_requerida).toFixed(3)} ${esc(r.unidad_medida)}</td><td><button type="button" class="btn small danger" data-del-receta="${r.id}">Quitar</button></td></tr>`))}
         </div>
     `;
 
@@ -504,7 +508,7 @@ function scrollChatBottom() {
 // ==========================================
 function productsPage() {
     return section('Agregar producto', `<form id="productForm" class="form-grid"><label>Nombre<input name="nombre" required maxlength="120"></label><label>Categoría<input name="categoria" required value="Alitas"></label><label>Precio<input name="precio" type="number" min="0" step="0.01" required></label><label>Existencias<input name="stock" type="number" min="0" step="1" required></label><button class="btn primary">Guardar producto</button></form>`) +
-        section('Inventario', table(['ID', 'Producto', 'Categoría', 'Precio', 'Stock', 'Estado', 'Acción'], products.map(p => `<tr><td>${p.id}</td><td>${esc(p.nombre)}</td><td>${esc(p.categoria)}</td><td>${money(p.precio)}</td><td>${p.stock}</td><td>${p.activo ? 'Activo' : 'Inactivo'}</td><td><button class="btn small" data-edit-product="${p.id}">Editar</button></td></tr>`)));
+        section('Inventario', table(['ID', 'Producto', 'Categoría', 'Precio', 'Stock', 'Estado', 'Acción'], products.map(p => `<tr><td>${p.id}</td><td>${esc(p.nombre)}</td><td>${esc(p.categoria)}</td><td>${money(p.precio)}</td><td>${p.stock}</td><td>${p.activo ? 'Activo' : 'Inactivo'}</td><td><div class="row"><button class="btn small" data-edit-product="${p.id}">Editar</button><button class="btn small danger" data-del-product="${p.id}">Eliminar</button></div></td></tr>`)));
 }
 
 function usersPage() {
@@ -537,14 +541,70 @@ function usersPage() {
             <td><div class="row">
                 <button class="btn small" data-edit-user="${u.id}">Editar</button>
                 <button class="btn small" data-toggle-user="${u.id}" data-active="${u.activo ? 0 : 1}" ${u.id === me.id ? 'disabled' : ''}>${u.activo ? 'Desactivar' : 'Activar'}</button>
+                <button class="btn small danger" data-del-user="${u.id}" ${u.id === me.id ? 'disabled' : ''}>Eliminar</button>
             </div></td>
         </tr>`)
     ));
 }
 
+function reportsPage() {
+    const fechaLocal = d => d.toLocaleDateString('en-CA'); // AAAA-MM-DD en la zona del navegador
+    const hasta = fechaLocal(new Date());
+    const desde = fechaLocal(new Date(Date.now() - 29 * 86400000));
+    return section('Reporte de ventas', `
+        <form class="form-grid" onsubmit="return false">
+            <label>Desde<input type="date" id="repDesde" value="${desde}"></label>
+            <label>Hasta<input type="date" id="repHasta" value="${hasta}"></label>
+            <button type="button" class="btn primary" data-report="ventas">Descargar PDF de ventas</button>
+        </form>
+        <p class="hint">Incluye resumen, ventas por método de pago, ventas por día, productos vendidos y detalle de pedidos cobrados del periodo.</p>`) +
+        section('Reporte de inventario', `
+        <button type="button" class="btn primary" data-report="inventario">Descargar PDF de inventario</button>
+        <p class="hint">Incluye insumos con alertas de reabastecimiento, productos del menú y los últimos movimientos del kardex.</p>`);
+}
+
+async function descargarReporte(tipo, btn) {
+    const params = tipo === 'ventas' ? `?desde=${$('repDesde').value}&hasta=${$('repHasta').value}` : '';
+    const textoOriginal = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Generando PDF…';
+    try {
+        const r = await fetch(`/api/reportes/${tipo}.pdf${params}`);
+        if (r.status === 401) { location.href = '/'; return; }
+        if (!r.ok) {
+            let msg = 'No se pudo generar el reporte';
+            try { msg = (await r.json()).error || msg; } catch {}
+            throw Error(msg);
+        }
+        const blob = await r.blob();
+        const cd = r.headers.get('Content-Disposition') || '';
+        const nombre = (cd.match(/filename="?([^";]+)"?/) || [])[1] || `reporte_${tipo}.pdf`;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = nombre;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        toast('Reporte descargado: ' + nombre);
+    } finally {
+        btn.disabled = false;
+        btn.textContent = textoOriginal;
+    }
+}
+
+async function eliminarRegistro(ruta, mensajeConfirmar, mensajeOk) {
+    if (!confirm(mensajeConfirmar + '\n\nEsta acción no se puede deshacer.')) return;
+    await api(ruta, { method: 'DELETE' });
+    toast(mensajeOk);
+    await refresh();
+    await render();
+}
+
 function clientsPage() {
     return section('Registrar cliente', `<form id="clientForm" class="form-grid"><label>Nombre<input name="nombre" required></label><label>Teléfono<input name="telefono"></label><label>Correo<input name="correo" type="email"></label><button class="btn primary">Guardar cliente</button></form>`) +
-        section('Clientes registrados', table(['ID', 'Nombre', 'Teléfono', 'Correo', 'Acción'], customers.map(c => `<tr><td>${c.id}</td><td>${esc(c.nombre)}</td><td>${esc(c.telefono || '—')}</td><td>${esc(c.correo || '—')}</td><td><button class="btn small" data-edit-client="${c.id}">Editar</button></td></tr>`)));
+        section('Clientes registrados', table(['ID', 'Nombre', 'Teléfono', 'Correo', 'Acción'], customers.map(c => `<tr><td>${c.id}</td><td>${esc(c.nombre)}</td><td>${esc(c.telefono || '—')}</td><td>${esc(c.correo || '—')}</td><td><div class="row"><button class="btn small" data-edit-client="${c.id}">Editar</button>${me.rol === 'ADMIN' ? `<button class="btn small danger" data-del-client="${c.id}">Eliminar</button>` : ''}</div></td></tr>`)));
 }
 
 function newOrderPage() {
@@ -912,6 +972,31 @@ return;
             toast('Producto actualizado');
             await refresh();
             await render();
+        }
+        if (b.dataset.report) { await descargarReporte(b.dataset.report, b); return; }
+        if (b.dataset.delProduct) {
+            const p = products.find(x => x.id === Number(b.dataset.delProduct));
+            await eliminarRegistro('/productos/' + b.dataset.delProduct, `¿Eliminar el producto "${p ? p.nombre : ''}"?`, 'Producto eliminado');
+            return;
+        }
+        if (b.dataset.delUser) {
+            const u = users.find(x => x.id === Number(b.dataset.delUser));
+            await eliminarRegistro('/usuarios/' + b.dataset.delUser, `¿Eliminar al empleado "${u ? u.nombre : ''}"?`, 'Empleado eliminado');
+            return;
+        }
+        if (b.dataset.delClient) {
+            const c = customers.find(x => x.id === Number(b.dataset.delClient));
+            await eliminarRegistro('/clientes/' + b.dataset.delClient, `¿Eliminar al cliente "${c ? c.nombre : ''}"? Sus pedidos se conservan sin cliente asignado.`, 'Cliente eliminado');
+            return;
+        }
+        if (b.dataset.delInsumo) {
+            const i = insumos.find(x => x.id === Number(b.dataset.delInsumo));
+            await eliminarRegistro('/insumos/' + b.dataset.delInsumo, `¿Eliminar el insumo "${i ? i.nombre : ''}"? También se quitará de las recetas.`, 'Insumo eliminado');
+            return;
+        }
+        if (b.dataset.delReceta) {
+            await eliminarRegistro('/recetas/' + b.dataset.delReceta, '¿Quitar este insumo de la receta del platillo?', 'Insumo quitado de la receta');
+            return;
         }
         if (b.id === 'refresh') { await refresh(); await render(); }
         if (b.id === 'printCash') window.print();
