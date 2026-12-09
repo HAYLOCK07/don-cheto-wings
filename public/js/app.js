@@ -507,8 +507,8 @@ function scrollChatBottom() {
 // MÓDULOS OPERATIVOS
 // ==========================================
 function productsPage() {
-    return section('Agregar producto', `<form id="productForm" class="form-grid"><label>Nombre<input name="nombre" required maxlength="120"></label><label>Categoría<input name="categoria" required value="Alitas"></label><label>Precio<input name="precio" type="number" min="0" step="0.01" required></label><label>Existencias<input name="stock" type="number" min="0" step="1" required></label><button class="btn primary">Guardar producto</button></form>`) +
-        section('Inventario', table(['ID', 'Producto', 'Categoría', 'Precio', 'Stock', 'Estado', 'Acción'], products.map(p => `<tr><td>${p.id}</td><td>${esc(p.nombre)}</td><td>${esc(p.categoria)}</td><td>${money(p.precio)}</td><td>${p.stock}</td><td>${p.activo ? 'Activo' : 'Inactivo'}</td><td><div class="row"><button class="btn small" data-edit-product="${p.id}">Editar</button><button class="btn small danger" data-del-product="${p.id}">Eliminar</button></div></td></tr>`)));
+    return section('Agregar producto', `<form id="productForm" class="form-grid"><label>Nombre<input name="nombre" required maxlength="120"></label><label>Categoría<input name="categoria" required value="Alitas"></label><label>Precio<input name="precio" type="number" min="0" step="0.01" required></label><label>Costo estimado<input name="costo_estimado" type="number" min="0" step="0.01" value="0" required></label><label>Existencias<input name="stock" type="number" min="0" step="1" required></label><button class="btn primary">Guardar producto</button></form>`) +
+        section('Inventario', table(['ID', 'Producto', 'Categoría', 'Precio', 'Costo', 'Stock', 'Estado', 'Acción'], products.map(p => `<tr><td>${p.id}</td><td>${esc(p.nombre)}</td><td>${esc(p.categoria)}</td><td>${money(p.precio)}</td><td>${money(p.costo_estimado)}</td><td>${p.stock}</td><td>${p.activo ? 'Activo' : 'Inactivo'}</td><td><div class="row"><button class="btn small" data-edit-product="${p.id}">Editar</button><button class="btn small danger" data-del-product="${p.id}">Eliminar</button></div></td></tr>`)));
 }
 
 function usersPage() {
@@ -966,9 +966,10 @@ return;
             const nombre = prompt('Nombre', p.nombre); if (nombre === null) return;
             const categoria = prompt('Categoría', p.categoria); if (categoria === null) return;
             const precio = prompt('Precio', p.precio); if (precio === null) return;
+            const costo = prompt('Costo estimado', p.costo_estimado); if (costo === null) return;
             const stock = prompt('Existencias', p.stock); if (stock === null) return;
             const activo = confirm('¿Mantener producto activo?') ? 1 : 0;
-            await api('/productos/' + p.id, { method: 'PUT', body: JSON.stringify({ nombre, categoria, precio: Number(precio), stock: Number(stock), activo }) });
+            await api('/productos/' + p.id, { method: 'PUT', body: JSON.stringify({ nombre, categoria, precio: Number(precio), costo_estimado: Number(costo), stock: Number(stock), activo }) });
             toast('Producto actualizado');
             await refresh();
             await render();
