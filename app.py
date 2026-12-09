@@ -112,13 +112,16 @@ def get_productos():
 @auth("ADMIN")
 def create_producto():
     data = request.get_json(silent=True) or {}
-    nombre = str(data.get("nombre", "")).strip()
-    categoria = str(data.get("categoria", "General")).strip()
-    precio = float(data.get("precio", -1))
-    costo = float(data.get("costo_estimado", 0))
-    stock = int(data.get("stock", -1))
+    try:
+        nombre = str(data.get("nombre", "")).strip()
+        categoria = str(data.get("categoria", "General")).strip() or "General"
+        precio = float(data.get("precio", -1))
+        costo = float(data.get("costo_estimado") or 0)
+        stock = int(data.get("stock", -1))
+    except (TypeError, ValueError):
+        return jsonify({"error": "Producto inválido: revisa precio, costo y existencias"}), 400
 
-    if not nombre or precio < 0 or stock < 0:
+    if not nombre or precio < 0 or costo < 0 or stock < 0:
         return jsonify({"error": "Producto inválido"}), 400
 
     conn = get_connection()
@@ -138,15 +141,29 @@ def create_producto():
 @auth("ADMIN")
 def update_producto(pid):
     data = request.get_json(silent=True) or {}
+    try:
+        nombre = str(data["nombre"]).strip()
+        categoria = str(data["categoria"]).strip()
+        precio = float(data["precio"])
+        stock = int(data["stock"])
+        activo = 1 if int(data["activo"]) else 0
+        # El costo es opcional: si no viene, se conserva el que ya tenía el producto
+        costo = float(data["costo_estimado"]) if data.get("costo_estimado") not in (None, "") else None
+    except (KeyError, TypeError, ValueError):
+        return jsonify({"error": "Datos de producto inválidos"}), 400
+
+    if not nombre or not categoria or precio < 0 or stock < 0 or (costo is not None and costo < 0):
+        return jsonify({"error": "Producto inválido: nombre y categoría obligatorios; precio, costo y existencias no pueden ser negativos"}), 400
+
     conn = get_connection()
     cursor = conn.cursor()
     cursor.execute(
-        "UPDATE productos SET nombre=%s, categoria=%s, precio=%s, stock=%s, activo=%s WHERE id=%s",
-        (data["nombre"].strip(), data["categoria"].strip(), float(data["precio"]), int(data["stock"]), int(data["activo"]), pid)
+        "UPDATE productos SET nombre=%s, categoria=%s, precio=%s, costo_estimado=COALESCE(%s, costo_estimado), stock=%s, activo=%s WHERE id=%s",
+        (nombre, categoria, precio, costo, stock, activo, pid)
     )
     affected = cursor.rowcount
     if affected:
-        registrar_bitacora(cursor, session["user"]["id"], "PRODUCTOS", f"Editó producto ID #{pid} ({data['nombre'].strip()})")
+        registrar_bitacora(cursor, session["user"]["id"], "PRODUCTOS", f"Editó producto ID #{pid} ({nombre})")
     conn.commit()
     cursor.close()
     conn.close()
@@ -256,6 +273,11 @@ def create_receta():
 
     conn = get_connection()
     cursor = conn.cursor()
+    cursor.execute("SELECT id FROM recetas WHERE producto_id=%s AND insumo_id=%s", (producto_id, insumo_id))
+    if cursor.fetchone():
+        cursor.close()
+        conn.close()
+        return jsonify({"error": "Ese insumo ya está en la receta del producto. Quítalo y vuelve a agregarlo con la nueva cantidad."}), 409
     cursor.execute(
         "INSERT INTO recetas (producto_id, insumo_id, cantidad_requerida) VALUES (%s, %s, %s)",
         (producto_id, insumo_id, cant)
